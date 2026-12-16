@@ -1,0 +1,64 @@
+:root{--brand:#c8102e;--navy:#0b1f3a;--bg:#f1f3f6;--card:#fff;--text:#1d2733;--muted:#6b7785;--line:#e3e7ed}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+a:focus-visible,label:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* header */
+.site-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;border-bottom:3px solid var(--brand)}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:56px}
+.logo{font-weight:800;font-size:1.3rem}.logo span{color:#ff5a5f}
+.nav-toggle{display:none}.burger{font-size:1.6rem;cursor:pointer;padding:4px 8px}
+.nav{display:none;width:100%;flex-direction:column;padding-bottom:10px}
+.nav a{padding:10px 4px;border-top:1px solid #ffffff22;font-weight:600}
+.nav a:hover{color:#ff8a8f}
+.nav-toggle:checked~.nav{display:flex}
+/* listing */
+.list-title{font-size:1.4rem;margin:22px 0 0;border-left:5px solid var(--brand);padding-left:10px}
+.grid{display:grid;gap:18px;grid-template-columns:1fr;margin:18px 0}
+.card{background:var(--card);border-radius:6px;overflow:hidden;box-shadow:0 1px 3px #0b1f3a1a}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#dde3ea}
+.card-body{padding:12px 14px 16px}
+.card h2{font-size:1.05rem;line-height:1.35;margin:8px 0 0}
+.card h2 a:hover{color:var(--brand)}
+.tag{display:inline-block;background:var(--brand);color:#fff;font-size:.78rem;font-weight:700;padding:1px 9px;border-radius:3px}
+.date,time{color:var(--muted);font-size:.85rem}.date{margin-left:8px}
+.empty{grid-column:1/-1;color:var(--muted)}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:26px 0}
+.pager a,.pager .cur{min-width:40px;text-align:center;padding:7px 12px;border-radius:4px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.pager .cur{background:var(--brand);color:#fff;border-color:var(--brand)}
+/* article layout */
+.layout{display:grid;gap:22px;margin:22px auto}
+.post,.widget,.page{background:var(--card);border-radius:6px;padding:18px;box-shadow:0 1px 3px #0b1f3a1a}
+.page{margin:22px auto;max-width:860px}
+.post h1,.page h1{font-size:1.65rem;line-height:1.25;margin:0 0 10px}
+.hero{width:100%;border-radius:6px;margin:14px 0;aspect-ratio:16/9;object-fit:cover}
+.post-body{font-size:1.05rem;max-width:72ch}
+.post-body h2{margin-top:1.6em;line-height:1.3}
+.sidebar{display:grid;gap:18px;align-content:start}
+.widget h3{margin:0 0 10px;font-size:1rem;border-left:4px solid var(--brand);padding-left:8px}
+.mini{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.mini img{width:88px;height:62px;object-fit:cover;border-radius:4px;flex:none}
+.mini span{font-size:.92rem;font-weight:600;line-height:1.3}.mini:hover span{color:var(--brand)}
+.cats{list-style:none;margin:0;padding:0}
+.cats li{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)}
+.cats span{color:var(--muted)}
+/* forms */
+form{display:grid;gap:12px}
+input,textarea{font:inherit;padding:10px;border:1px solid #c9d1db;border-radius:4px;width:100%}
+button{font:inherit;font-weight:700;background:var(--brand);color:#fff;border:0;border-radius:4px;padding:11px 18px;cursor:pointer}
+/* footer */
+.site-footer{background:var(--navy);color:#cbd5e1;margin-top:34px;padding:26px 0}
+.foot{display:grid;gap:16px}.foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.foot a:hover{color:#fff}.copy{margin:0;font-size:.85rem;color:#8ea0b8}
+/* tablet / desktop */
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr auto}.copy{grid-column:1/-1}}
+@media(min-width:900px){
+.grid{grid-template-columns:repeat(3,1fr)}
+.burger{display:none}
+.nav,.nav-toggle:checked~.nav{display:flex;flex-direction:row;width:auto;padding:0}
+.nav a{border:0;padding:8px 10px}
+.layout{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+.post{padding:28px}.post h1{font-size:2.1rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
